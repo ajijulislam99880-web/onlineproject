@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f3fb;--card:#fff;--ink:#171a33;--mute:#6b7090;--soft:#f0f1f9;--brand:#4f46e5;--brand2:#0891b2;--like:#e11d62;--shadow:0 6px 24px #2a2f6b14}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1020;--card:#181b31;--ink:#eceefe;--mute:#9da2c4;--soft:#222640;--like:#ff6f9f;--shadow:0 6px 24px #0006}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Hind Siliguri',sans-serif}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;padding:14px 18px;border-radius:0 0 22px 22px;box-shadow:var(--shadow);font-size:23px;font-weight:700;text-align:center}
+main{max-width:540px;margin:auto;padding:16px 12px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+input,textarea{width:100%;background:var(--soft);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:11px 14px;font:inherit;margin-bottom:10px;outline:0}
+input:focus,textarea:focus{border-color:var(--brand)}
+textarea{min-height:100px;resize:vertical}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--brand2)}
+button:disabled{opacity:.5;cursor:default}
+.main{width:100%;background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff}
+.head{display:flex;gap:11px;align-items:center}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:20px;font-weight:700}
+.name{font-weight:700;line-height:1.3}.time{color:var(--mute);font-size:13px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;font-size:17px}
+.like{background:var(--soft);color:var(--mute)}
+.like.on{color:var(--like);background:#e11d621f}
+.ad{display:flex;justify-content:center;overflow:hidden;margin-bottom:14px}
+#modal{display:none;position:fixed;inset:0;background:#080a18cc;z-index:999;align-items:center;justify-content:center;padding:10px}
+#modal .card{width:100%;max-width:360px;text-align:center}
+#frame{border:0;display:block;margin:12px auto;width:300px;height:250px;background:#fff}
+#cancel{margin-top:8px}
+</style>
+</head>
+<body>
+<header>Online Project</header>
+<main>
+  <!-- অ্যাড ১ -->
+  <div class="ad">
+<script>
+  atOptions = {'key':'7bfebb4a15fd5e32a34f83a1c5280528','format':'iframe','height':250,'width':300,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/7bfebb4a15fd5e32a34f83a1c5280528"></script>
+  </div>
+
+  <div class="card">
+    <input id="name" maxlength="30" placeholder="আপনার নাম">
+    <textarea id="text" maxlength="2000" placeholder="আপনি কী ভাবছেন?"></textarea>
+    <button class="main" id="postBtn" disabled>সংযোগ হচ্ছে...</button>
+  </div>
+
+  <!-- অ্যাড ২ -->
+  <div class="ad"><div class="wide">
+<script>
+  atOptions = {'key':'5c7c186ceb71dd0ef4ef24c427bef6eb','format':'iframe','height':60,'width':468,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/5c7c186ceb71dd0ef4ef24c427bef6eb"></script>
+  </div></div>
+
+  <div id="feed"><div class="card">পোস্ট লোড হচ্ছে...</div></div>
+</main>
+
+<div id="modal">
+  <div class="card">
+    <b id="step"></b>
+    <iframe id="frame" title="বিজ্ঞাপন"></iframe>
+    <button class="main" id="next" disabled></button>
+    <button class="like" id="cancel">বাতিল করুন</button>
+  </div>
+</div>
+
+<!-- অ্যাড ৩ ও ৪ -->
+<script data-cfasync="false" src="https://bicea.org/14/a2c937f2f02893e4234e22e469cd62e0"></script>
+<script data-cfasync="false" src="https://afders.org/1/35799a65a2b8c8a59b022c97ac25e735"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyA1pzrtyE8tTPTU6aR1QJV9MIPyfNk4Ndo",
+  authDomain: "nogo-6f4f4.firebaseapp.com",
+  databaseURL: "https://nogo-6f4f4-default-rtdb.firebaseio.com",
+  projectId: "nogo-6f4f4",
+  storageBucket: "nogo-6f4f4.firebasestorage.app",
+  messagingSenderId: "495589316696",
+  appId: "1:495589316696:web:bc09374850f66ad2df922d",
+  measurementId: "G-MC0PLGNQ6R"
+});
+
+const $ = id => document.getElementById(id);
+const ref = firebase.database().ref('op_posts');
+let uid = null, posts = [];
+
+// মোবাইলে চওড়া অ্যাড ছোট করে দেখানো
+const wide = document.querySelector('.wide');
+wide.style.zoom = Math.min(1, (Math.min(innerWidth, 520) - 24) / 468);
+
+// অ্যাকাউন্ট ছাড়াই: এই ব্রাউজারের একটি আইডি সেভ রাখা হয় (এক ব্রাউজার = এক লাইক)
+let myId;
+try {
+  myId = localStorage.getItem('op_id');
+  $('name').value = localStorage.getItem('op_name') || '';
+} catch (e) {}
+if (!myId) {
+  myId = 'u' + Date.now() + Math.random().toString(36).slice(2, 8);
+  try { localStorage.setItem('op_id', myId); } catch (e) {}
+}
+$('name').onchange = () => { try { localStorage.setItem('op_name', $('name').value); } catch (e) {} };
+start(myId);
+
+function start(id) {
+  uid = id;
+  $('postBtn').disabled = false;
+  $('postBtn').textContent = 'পোস্ট করুন';
+  ref.limitToLast(50).on('value', snap => {
+    posts = [];
+    snap.forEach(c => { if (c.val().text) posts.unshift({ id: c.key, ...c.val() }); });
+    render();
+  }, () => $('feed').textContent = 'পোস্ট লোড হয়নি। Firebase Rules দেখুন।');
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function render() {
+  const feed = $('feed');
+  feed.innerHTML = '';
+  if (!posts.length) feed.append(el('div', 'card', 'এখনো কোনো পোস্ট নেই। প্রথম পোস্টটি আপনিই করুন।'));
+  posts.forEach(p => {
+    const card = el('div', 'card');
+    const likes = p.likes || {};
+    const liked = !!likes[uid];
+    const btn = el('button', 'like' + (liked ? ' on' : ''),
+      (liked ? '❤️' : '🤍') + ' লাইক ' + Object.keys(likes).length);
+    // প্রথম ক্লিকে লাইক, দ্বিতীয় ক্লিকে উঠে যাবে
+    btn.onclick = () => ref.child(p.id + '/likes/' + uid)
+      .set(liked ? null : true)
+      .catch(() => alert('লাইক দেওয়া যায়নি'));
+    const head = el('div', 'head'), info = el('div', '');
+    info.append(el('div', 'name', p.admin ? p.name + ' ✔️ অ্যাডমিন' : p.name),
+      el('div', 'time', new Date(p.time).toLocaleString('bn-BD')));
+    head.append(el('div', 'avatar', Array.from(String(p.name))[0]), info);
+    card.append(head, el('div', 'text', p.text), btn);
+    feed.append(card);
+  });
+}
+
+// পোস্টের আগে ৩টি অ্যাড
+const ADS = [
+  ['7bfebb4a15fd5e32a34f83a1c5280528', 300, 250],
+  ['5c7c186ceb71dd0ef4ef24c427bef6eb', 468, 60],
+  ['7bfebb4a15fd5e32a34f83a1c5280528', 300, 250]
+];
+let step = 0, timer;
+
+function showAd() {
+  const [key, w, h] = ADS[step];
+  const f = $('frame');
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  f.style.zoom = Math.min(1, (Math.min(innerWidth, 360) - 50) / w);
+  f.srcdoc = `<body style="margin:0"><script>atOptions={key:'${key}',format:'iframe',height:${h},width:${w},params:{}}<\/script><script data-cfasync="false" src="https://bicea.org/22/${key}"><\/script>`;
+  $('step').textContent = `বিজ্ঞাপন ${step + 1}/৩`.replace(/[123](?=\/)/, n => '১২৩'[n - 1]);
+  let s = 10;
+  $('next').disabled = true;
+  $('next').textContent = s + ' সেকেন্ড অপেক্ষা করুন';
+  clearInterval(timer);
+  timer = setInterval(() => {
+    if (document.hidden) return;
+    if (--s > 0) return $('next').textContent = s + ' সেকেন্ড অপেক্ষা করুন';
+    clearInterval(timer);
+    $('next').disabled = false;
+    $('next').textContent = step < 2 ? 'পরের বিজ্ঞাপন' : 'পোস্ট প্রকাশ করুন';
+  }, 1000);
+}
+
+function closeModal() {
+  clearInterval(timer);
+  $('modal').style.display = 'none';
+  $('frame').srcdoc = '';
+}
+
+$('postBtn').onclick = () => {
+  if (!$('name').value.trim() || !$('text').value.trim()) return alert('নাম ও লেখা দুটোই দিন');
+  step = 0;
+  $('modal').style.display = 'flex';
+  showAd();
+};
+$('cancel').onclick = closeModal;
+$('next').onclick = () => {
+  if (++step < 3) return showAd();
+  closeModal();
+  $('postBtn').disabled = true;
+  ref.push({
+    uid,
+    name: $('name').value.trim(),
+    text: $('text').value.trim(),
+    time: firebase.database.ServerValue.TIMESTAMP
+  }).then(() => $('text').value = '')
+    .catch(() => alert('পোস্ট হয়নি। আবার চেষ্টা করুন।'))
+    .finally(() => $('postBtn').disabled = false);
+};
+</script>
+</body>
+</html>
